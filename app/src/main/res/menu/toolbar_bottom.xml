@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:title="Search"
+        android:icon="@drawable/lupa"
+        android:id="@+id/bSearchSongsFragment"/>
+    <item android:title="Discover"
+        android:icon="@drawable/notas"
+        android:id="@+id/bGuessSongsFragment"/>
+    <item android:title="Favourites"
+        android:icon="@drawable/estrella_amarilla"
+        android:id="@+id/bFavoritesSongsFragment"/>
+</menu>

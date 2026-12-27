@@ -1,0 +1,32 @@
+# Built application files & generated output
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.dex
+
+# Gradle files
+.gradle/
+gradle-app.setting
+
+# Local configuration & secrets
+local.properties
+*.jks
+*.keystore
+
+# Android Studio / IntelliJ IDEA
+*.iml
+.idea/
+!/.idea/codeStyles/
+!/.idea/runConfigurations/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs & temporary files
+*.log
+*.tmp

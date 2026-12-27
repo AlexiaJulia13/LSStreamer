@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_marginTop="40dp"
+    android:id="@+id/guess_song_fragment"
+    tools:context=".SongDetailFragment">
+    <nl.dionsegijn.konfetti.xml.KonfettiView
+        android:id="@+id/konfettiView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="34dp"
+        android:layout_marginBottom="22dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/tvTitleSongDetail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/guess_tittle"
+            android:textColor="@android:color/black"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-condensed"
+            android:textSize="44sp"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/guessGameLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="64dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="top|center"
+                android:orientation="vertical" >
+                <FrameLayout
+                    android:id="@+id/bPlaySongGuess"
+                    android:layout_width="220dp"
+                    android:layout_height="220dp"
+                    android:layout_marginHorizontal="0dp"
+                    android:clickable="true"
+                    android:background="@drawable/circular_background"
+                    android:clipToOutline="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:gravity="center"
+                        android:padding="12dp">
+
+                        <ImageView
+                            android:id="@+id/ivPlayIconGuess"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_marginLeft="10dp"
+                            android:src="@drawable/play" />
+
+                    </LinearLayout>
+                </FrameLayout>
+                <TextView
+                    android:id="@+id/tvEnterTitleText"
+                    android:layout_marginTop="16dp"
+                    android:text = "@string/enter_tittle_song"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@android:color/black"
+                    android:fontFamily="sans-serif-condensed"
+                    android:textSize="24sp"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:padding="12dp">
+
+                    <EditText
+                        android:id="@+id/etAnswerGuessSong"
+                        android:layout_width="206dp"
+                        android:hint="Enter the title:"
+                        android:layout_height="wrap_content"
+                        android:textSize="24sp"
+                        android:singleLine="true"
+                        android:scrollHorizontally="true"
+                        android:ellipsize="none"/>
+                    <ImageView
+                        android:id="@+id/ivGuessCheckButton"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_marginStart="4dp"
+                        android:src="@drawable/check" />
+
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/tvAnswerCounter"
+                    android:layout_marginTop="16dp"
+                    android:text = "@string/initialPunctuation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@android:color/black"
+                    android:fontFamily="sans-serif-condensed"
+                    android:textStyle="bold"
+                    android:textSize="60sp"/>
+                <TextView
+                    android:id="@+id/tvGuessedSongsText"
+                    android:text = "@string/guessed_songs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@android:color/black"
+                    android:fontFamily="sans-serif-condensed"
+                    android:textStyle="bold"
+                    android:textSize="24sp"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center">
+                    <TextView
+                        android:id="@+id/tvTriesRemaining"
+                        android:layout_marginTop="4dp"
+                        android:text = "@string/attemps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/red"
+                        android:fontFamily="sans-serif-condensed"
+                        android:textStyle="bold"
+                        android:textSize="60sp"/>
+                    <TextView
+                        android:id="@+id/tvRemainingTriesText"
+                        android:layout_marginTop="16dp"
+                        android:text = "@string/remaining_tries"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@android:color/black"
+                        android:fontFamily="sans-serif-condensed"
+                        android:textStyle="bold"
+                        android:textSize="24sp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout
+        android:id="@+id/NoGameDataLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginHorizontal="40dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="50dp"
+            android:text="@string/no_fav_songs_text_guess"
+            android:textColor="@android:color/black"
+            android:fontFamily="sans-serif-condensed"
+            android:textStyle="bold"
+            android:textSize="24sp"
+            android:gravity="center"
+            android:layout_gravity="center" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="120dp"
+            android:text="@string/no_fav_songs_text_solution"
+            android:textColor="@android:color/black"
+            android:fontFamily="sans-serif-condensed"
+            android:textStyle="bold"
+            android:textSize="24sp"
+            android:gravity="center"
+            android:layout_gravity="center" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/resultsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginHorizontal="40dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone">
+        <FrameLayout
+            android:id="@+id/flRestartGuessGame"
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:layout_marginHorizontal="0dp"
+            android:layout_marginBottom="20dp"
+            android:clickable="true"
+            android:background="@drawable/circular_background"
+            android:clipToOutline="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/ivRestartGame"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:src="@drawable/restart" />
+
+            </LinearLayout>
+        </FrameLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="5dp"
+            android:text="@string/score_text"
+            android:textColor="@android:color/black"
+            android:fontFamily="sans-serif-condensed"
+            android:textStyle="bold"
+            android:textSize="40sp"
+            android:gravity="center"
+            android:layout_gravity="center" />
+        <TextView
+            android:id="@+id/tvFinalResult"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="40dp"
+            android:text = "@string/initialPunctuation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@android:color/black"
+            android:fontFamily="sans-serif-condensed"
+            android:textStyle="bold"
+            android:textSize="60sp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="50dp"
+            android:text="@string/restart_game"
+            android:textColor="@android:color/black"
+            android:fontFamily="sans-serif-condensed"
+            android:textStyle="bold"
+            android:textSize="24sp"
+            android:gravity="center"
+            android:layout_gravity="center" />
+    </LinearLayout>
+
+</FrameLayout>
