@@ -98,7 +98,6 @@ public class Song implements Serializable {
         this.esFavorit = false;
     }
 
-    // Constructor for songs loaded from SQLite favorites
     public Song(long trackId, String artistName, String collectionName, String trackName,
                 String primaryGenreName, String previewUrl, String artworkUrl100,
                 double trackPrice, String releaseDate) {
@@ -114,7 +113,6 @@ public class Song implements Serializable {
         this.esFavorit = true;
     }
 
-    // Getters
     public String getWrapperType() { return wrapperType; }
     public String getKind() { return kind; }
     public long getCollectionId() { return collectionId; }
@@ -155,7 +153,6 @@ public class Song implements Serializable {
     public boolean hasITunesExtras() { return hasITunesExtras; }
     public boolean getEsFavorit(){ return esFavorit; }
 
-    // Toggle favorite state
     public void switchEsFavorit() { esFavorit = !esFavorit; }
 
     @Override

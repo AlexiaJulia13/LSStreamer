@@ -47,7 +47,6 @@ public class MainActivity extends AppCompatActivity {
             int visibleHeight = r.height();
             int heightDiff = screenHeight - visibleHeight;
 
-            // Hide bottom navigation when the soft keyboard is visible (height diff > 200dp)
             float density = getResources().getDisplayMetrics().density;
             int threshold = (int)(200 * density);
 

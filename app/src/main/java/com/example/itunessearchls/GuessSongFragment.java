@@ -327,7 +327,6 @@ public class GuessSongFragment extends Fragment {
                 mediaPlayer.start();
                 playing = true;
                 playIcon.setImageResource(R.drawable.pause);
-                //startProgressAnimation(previewSongDuration);
             });
 
             mediaPlayer.setOnCompletionListener(mp -> {

@@ -78,7 +78,6 @@ public class SongDetailFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_song_detail, container, false);
         background = view.findViewById(R.id.backgroundSongDetail);
         TextView tvTitleSong = view.findViewById(R.id.tvTitleSongDetail);
-        // Enable marquee scrolling for long titles
         tvTitleSong.setSelected(true);
 
         ImageView songImage = view.findViewById(R.id.ivSongDetailImage);
@@ -203,10 +202,8 @@ public class SongDetailFragment extends Fragment {
         Picasso.get().load(imageUrl).into(new Target() {
             @Override
             public void onBitmapLoaded(Bitmap bitmap, Picasso.LoadedFrom from) {
-                // Establecer el bitmap en tu ImageView si lo necesitas
                 imageView.setImageBitmap(bitmap);
 
-                // Usar Palette para obtener el color dominante
                 Palette.from(bitmap).generate(new Palette.PaletteAsyncListener() {
                     @Override
                     public void onGenerated(Palette palette) {

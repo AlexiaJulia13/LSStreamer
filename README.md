@@ -1,50 +1,57 @@
 # iTunesSearchLS
 
-A native Android music discovery and trivia application developed in Java as part of the *Programming Projects II* course. The app integrates with the **iTunes Search API** to browse songs and albums, play audio previews, persist favorite tracks locally in **SQLite**, and challenge users with a **Guess the Song** quiz game.
+An Android music discovery and trivia app built with Java. Search the iTunes catalog for songs and albums, listen to previews, save favorite songs, and play a “Guess the Song” quiz using your favorites.
 
-**Authors:** Alexia Julià, Elia Yubero, Pere Grau, and Elena Balfagón
-
----
+**Authors:** Alexia Julià, Elia Yubero, Pere Grau, and Elena Balfagón | **Course:** Programming Projects II
 
 ## Features
 
-- **Song & Album Search:** Query tracks and albums in real time through the iTunes Search API with pagination and dedicated full-list views (`SearchFragment`, `ListSongsVertical`, `ListAlbumsVertical`).
-- **Song & Album Details:** Inspect track and album metadata, browse album tracklists, play audio previews with `MediaPlayer`, and adapt UI accents dynamically using AndroidX `Palette` (`SongDetailFragment`, `AlbumDetailFragment`).
-- **Favorites Library:** Bookmark favorite songs and manage them locally with instant visual feedback (`FavouriteSongsFragment`).
-- **Guess the Song Game (`GuessSongFragment`):**
-  - A 10-round audio quiz powered by the user's saved favorite songs.
-  - If the user starts a game with fewer than 10 favorite songs, a warning is displayed; the user can still play, and remaining rounds repeat available tracks.
-  - After 10 rounds, a final results screen summarizes the user's score (with confetti feedback via Konfetti).
-- **Custom Animations (`app/src/main/res/anim`):**
-  - **Animated Scrolling:** Subtle slide-in transitions (`slide_in_right.xml`, `slide_in_bottom.xml`, `slide_in_button.xml`) applied to new items as they enter the screen while scrolling vertically or horizontally through song and album lists.
-  - **Favorites Toggle:** A scale-up and bounce-back animation (`zoom.xml`) on the star icon when adding an item to favorites.
+- **Search songs and albums:** Search the iTunes catalog, browse horizontal previews, and open paginated full lists.
+- **Song and album details:** View metadata, browse an album’s tracklist, and play song previews.
+- **Favorites:** Add and remove songs from a locally stored favorites library.
+- **Guess the Song:** Play a 10-round audio quiz based on favorite songs. The app asks whether to continue if there are fewer than 10 favorites; tracks may repeat in that case. Correct answers trigger confetti, and a results screen shows the final score.
+- **Animations:** Song and album lists use slide-in transitions. Adding a favorite from the song details screen animates the star.
 
-## Local Database Architecture
+## Screenshots
 
-The project specification required storing user data locally without external files (such as `SharedPreferences`). Prior to that recommendation, we designed a local **SQLite** database using Android's `SQLiteOpenHelper`, an approach approved by the course instructors:
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/search.png" width="200" alt="Searching songs and albums"><br>Search</td>
+    <td align="center"><img src="screenshots/song-details.png" width="200" alt="Song details and preview controls"><br>Song details</td>
+    <td align="center"><img src="screenshots/guess-song.png" width="200" alt="Guess the Song quiz"><br>Guess the Song</td>
+  </tr>
+</table>
 
-- **`DBConnector`:** Manages database connectivity and schema creation for the `userDatabase` table.
-- **`FavSongsManager`:** Encapsulates all queries, insertions, and operations on favorite songs.
+## Technology
 
-## Tech Stack
+- **Language:** Java (source and target compatibility 11)
+- **Android:** Compile/target SDK 35 (Android 15); minimum SDK 27 (Android 8.1)
+- **Build:** Gradle 9.4.1 via the Gradle Wrapper; Android Gradle Plugin 9.2.1
+- **Networking:** Volley with the iTunes Search and Lookup APIs
+- **UI and media:** Material Components, ConstraintLayout, RecyclerView, Picasso, AndroidX Palette, and `MediaPlayer`
+- **Quiz effects:** Konfetti
+- **Persistence:** SQLite through `SQLiteOpenHelper`
 
-- **Language:** Java (`sourceCompatibility` / `targetCompatibility` Java 11)
-- **Android SDK:** Compile & Target SDK 35 (Android 15.0) · Min SDK 27 (Android 8.1)
-- **Build System:** Gradle 9.4.1 · Android Gradle Plugin 9.2.1 (Kotlin DSL + Version Catalog)
-- **Networking & JSON:** [Volley](https://developer.android.com/training/volley) · `org.json` · iTunes Search API
-- **UI & Media:** Material Components · ConstraintLayout · RecyclerView · [Picasso](https://square.github.io/picasso/) · AndroidX Palette · `MediaPlayer` · [Konfetti](https://github.com/DanielMartinus/Konfetti)
-- **Local Storage:** SQLite (`SQLiteOpenHelper`)
+Favorites are stored in the `favMusic` table in the local `userDatabase` database. `DBConnector` creates the database schema, and `FavSongsManager` handles favorite-song queries and updates.
 
-## Requirements & Setup
+## Requirements
 
-- **IDE:** Android Studio
-- **JDK:** Java 25 (or JDK 17+)
-- **Gradle:** 9.4.1 (managed via the Gradle Wrapper)
-- **SDK:** Android 15.0 SDK (API 35)
-- **Tested Device:** Pixel 7 (API 35)
+- Android Studio
+- JDK 17 or newer
+- Android SDK Platform 35
+- An emulator or device running Android 8.1 (API 27) or newer
 
-### Running the Project
+The project has been tested on a Pixel 7 running API 35.
 
-1. Clone the repository and open the project folder in **Android Studio**.
-2. Wait for **Gradle Sync** to finish downloading dependencies.
-3. Select an Android emulator or physical device running **API 27+** (recommended: Pixel 7, API 35) and click **Run**.
+## Build and run
+
+1. Clone the repository and open it in Android Studio.
+2. Allow Gradle Sync to complete.
+3. Select an emulator or connected device running API 27 or newer.
+4. Run the `app` configuration.
+
+To run the local unit tests from the project root:
+
+```bash
+./gradlew test
+```

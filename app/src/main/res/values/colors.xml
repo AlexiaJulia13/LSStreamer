@@ -9,4 +9,5 @@
     <color name="red_guess">#FF0000</color>
     <color name="orange_guess">#FFA500</color>
     <color name="green_guess">#28A745</color>
+    <color name="accent_pink">#E25582</color>
 </resources>

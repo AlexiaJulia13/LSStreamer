@@ -3,7 +3,6 @@
     android:fillAfter="false"
     android:interpolator="@android:anim/accelerate_decelerate_interpolator">
 
-    <!-- Zoom in -->
     <scale
         android:fromXScale="1.0"
         android:toXScale="1.05"
@@ -14,7 +13,6 @@
         android:duration="100"
         android:startOffset="0" />
 
-    <!-- Zoom out -->
     <scale
         android:fromXScale="1.05"
         android:toXScale="1.0"

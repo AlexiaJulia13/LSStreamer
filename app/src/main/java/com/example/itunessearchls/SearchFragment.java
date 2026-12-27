@@ -55,6 +55,7 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
     private final int limit = 15;
     private boolean isLoadingSongs = false;
     private boolean isLoadingAlbums = false;
+    private int searchGeneration = 0;
 
     private boolean isTopChartsLoaded = false;
 
@@ -85,8 +86,8 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
             favSongsManager = new FavSongsManager(getContext());
             apiManager = new APIManager(getContext());
             if (!isTopChartsLoaded) {
-                apiManager.makeSongRequest("top charts", 15, 0, false, this);
-                apiManager.makeAlbumRequest("top charts", 15, 0, false, this);
+                requestSongs("top charts", 0, false);
+                requestAlbums("top charts", 0, false);
                 isTopChartsLoaded = true;
             }
         }
@@ -99,7 +100,6 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
 
         APIResults = view.findViewById(R.id.APIResults);
         noAPIResponse = view.findViewById(R.id.NoAPIResults);
-        // Horizontal layout managers for song and album carousels
         LinearLayoutManager layoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.HORIZONTAL, false);
         rvSongCatalog.setLayoutManager(layoutManager);
         LinearLayoutManager layoutManager2 = new LinearLayoutManager(getActivity(), LinearLayoutManager.HORIZONTAL, false);
@@ -140,6 +140,7 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
         });
 
         searchBar = view.findViewById(R.id.searchBar);
+        searchBar.setText(lastSearchQuery);
         searchBar.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int start, int count, int after) {
@@ -160,10 +161,13 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
                 }
                 if (!inputText.equals(lastSearchQuery)) {
                     lastSearchQuery = inputText;
+                    searchGeneration++;
                     songs.clear();
                     albums.clear();
                     offsetSongs = 0;
                     offsetAlbums = 0;
+                    isLoadingSongs = false;
+                    isLoadingAlbums = false;
                 }
                 if (songAdapter != null) {
                     songAdapter.updateData(songs);
@@ -177,11 +181,11 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
 
                 searchRunnable = () -> {
                     if (!inputText.isEmpty()) {
-                        apiManager.makeSongRequest(inputText, limit, offsetSongs, false,  SearchFragment.this);
-                        apiManager.makeAlbumRequest(inputText, limit, offsetAlbums, false,  SearchFragment.this);
+                        requestSongs(inputText, offsetSongs, false);
+                        requestAlbums(inputText, offsetAlbums, false);
                     } else {
-                        apiManager.makeSongRequest("top charts", limit, offsetSongs, false,  SearchFragment.this);
-                        apiManager.makeAlbumRequest("top charts", limit, offsetAlbums, false,  SearchFragment.this);
+                        requestSongs("top charts", offsetSongs, false);
+                        requestAlbums("top charts", offsetAlbums, false);
                     }
                 };
                 searchHandler.postDelayed(searchRunnable, 300);
@@ -238,7 +242,8 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
     @Override
     public void onResponseAlbum(JSONObject response, boolean isPagination) {
         try {
-            ArrayList<Album> newAlbums = ITunesResponseParser.parseAlbums(response, albums);
+            ArrayList<Album> newAlbums = ITunesResponseParser.parseAlbums(
+                    response, isPagination ? albums : null);
             if (!isPagination) {
                 albums.clear();
                 updateAlbumList(newAlbums);
@@ -254,7 +259,8 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
     @Override
     public void onResponseSong(JSONObject response, boolean isPagination) {
         try {
-            ArrayList<Song> newSongs = ITunesResponseParser.parseSongs(response, songs, false);
+            ArrayList<Song> newSongs = ITunesResponseParser.parseSongs(
+                    response, isPagination ? songs : null, false);
             if (!isPagination) {
                 songs.clear();
                 updateSongList(newSongs);
@@ -282,7 +288,7 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
         offsetSongs += limit;
         String term = searchBar.getText().toString();
         if (term.isEmpty()) term = "top charts";
-        apiManager.makeSongRequest(term, limit, offsetSongs, true, this);
+        requestSongs(term, offsetSongs, true);
     }
 
     private void loadMoreAlbums() {
@@ -290,7 +296,25 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
         offsetAlbums += limit;
         String term = searchBar.getText().toString();
         if (term.isEmpty()) term = "top charts";
-        apiManager.makeAlbumRequest(term, limit, offsetAlbums, true, this);
+        requestAlbums(term, offsetAlbums, true);
+    }
+
+    private void requestSongs(String term, int offset, boolean isPagination) {
+        int generation = searchGeneration;
+        apiManager.makeSongRequest(term, limit, offset, isPagination, (response, pagination) -> {
+            if (generation == searchGeneration) {
+                onResponseSong(response, pagination);
+            }
+        });
+    }
+
+    private void requestAlbums(String term, int offset, boolean isPagination) {
+        int generation = searchGeneration;
+        apiManager.makeAlbumRequest(term, limit, offset, isPagination, (response, pagination) -> {
+            if (generation == searchGeneration) {
+                onResponseAlbum(response, pagination);
+            }
+        });
     }
 
     private void updateUI() {
@@ -312,6 +336,7 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
                 rvAlbumCatalog.setAdapter(albumAdapter);
             }
         }
+        updateResponseVisibility();
     }
 
     public void updateSongList(ArrayList<Song> listSongs) {
@@ -319,14 +344,8 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
             this.songs.addAll(listSongs);
             songAdapter.updateData(this.songs);
             songAdapter.notifyDataSetChanged();
-            showAPIResponse();
         }
-        if (listSongs == null || listSongs.isEmpty()) {
-            this.songs.clear();
-            songAdapter.updateData(this.songs);
-            songAdapter.notifyDataSetChanged();
-            showNoAPIResponse();
-        }
+        updateResponseVisibility();
     }
 
     public void updateAlbumList(ArrayList<Album> listAlbums) {
@@ -334,12 +353,14 @@ public class SearchFragment extends Fragment implements APIManager.OnSongRespons
             this.albums.addAll(listAlbums);
             albumAdapter.updateData(this.albums);
             albumAdapter.notifyDataSetChanged();
-            showAPIResponse();
         }
-        if (listAlbums == null || listAlbums.isEmpty()) {
-            this.albums.clear();
-            albumAdapter.updateData(this.albums);
-            albumAdapter.notifyDataSetChanged();
+        updateResponseVisibility();
+    }
+
+    private void updateResponseVisibility() {
+        if ((songs != null && !songs.isEmpty()) || (albums != null && !albums.isEmpty())) {
+            showAPIResponse();
+        } else {
             showNoAPIResponse();
         }
     }
